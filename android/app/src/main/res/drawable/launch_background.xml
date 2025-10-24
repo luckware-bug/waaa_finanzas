@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Splash screen personalizado para Waaa! Finanzas -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Fondo con gradiente -->
+    <item>
+        <shape>
+            <gradient
+                android:angle="135"
+                android:startColor="#3B82F6"
+                android:centerColor="#1D4ED8"
+                android:endColor="#1E40AF"
+                android:type="linear" />
+        </shape>
+    </item>
+
+    <!-- Logo centrado -->
+    <item android:gravity="center">
+        <bitmap
+            android:gravity="center"
+            android:src="@mipmap/ic_launcher" />
+    </item>
+</layer-list>

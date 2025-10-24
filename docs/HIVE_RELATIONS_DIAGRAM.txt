@@ -1,0 +1,198 @@
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│                           🗄️ ESQUEMA DE BASE DE DATOS HIVE                      │
+│                              Waaa Finance v1.0.0                               │
+└─────────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│                                📊 TRANSACTIONS_BOX                             │
+│                              (TypeId: 0) - Tabla Principal                     │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│  🔑 id (PK)                    │ String    │ Identificador único                │
+│  💰 amount                     │ double    │ Monto de la transacción            │
+│  📝 description                │ String    │ Descripción                       │
+│  📅 date                       │ DateTime  │ Fecha de la transacción            │
+│  🏷️ typeIndex                  │ int       │ 0=income, 1=expense               │
+│  🏷️ categoryId (FK) ──────────┼──────────┼ Referencia a categories_box        │
+│  💳 paymentMethodIndex         │ int       │ Método de pago (enum)             │
+│  📄 notes                      │ String?   │ Notas adicionales                  │
+│  🏷️ tags                      │ List<String> │ Etiquetas                       │
+│  🔄 isRecurring                │ bool      │ Es transacción recurrente         │
+│  📅 recurringPatternIndex      │ int?      │ Patrón de recurrencia             │
+│  📅 nextRecurringDate          │ DateTime? │ Próxima fecha de recurrencia      │
+│  ✅ isActive                   │ bool      │ Está activa                       │
+│  📅 createdAt                  │ DateTime  │ Fecha de creación                 │
+│  📅 updatedAt                  │ DateTime  │ Fecha de actualización            │
+└─────────────────────────────────────────────────────────────────────────────────┘
+                                    │
+                                    │ categoryId (FK)
+                                    ▼
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│                                🏷️ CATEGORIES_BOX                               │
+│                              (TypeId: 1) - Clasificación                       │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│  🔑 id (PK)                    │ String    │ Identificador único                │
+│  📝 name                       │ String    │ Nombre de la categoría            │
+│  🎨 icon                       │ String    │ Nombre del icono (Material Icons) │
+│  🌈 color                      │ int       │ Color en formato ARGB             │
+│  🏷️ type                      │ TransactionType │ Tipo de transacción           │
+│  📅 createdAt                  │ DateTime  │ Fecha de creación                 │
+│  📅 updatedAt                  │ DateTime  │ Fecha de actualización            │
+└─────────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│                                💳 CARDS_BOX                                    │
+│                              (TypeId: 5) - Tarjetas                            │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│  🔑 id (PK)                    │ String    │ Identificador único                │
+│  📝 name                       │ String    │ Nombre de la tarjeta              │
+│  🏦 bankId (FK) ──────────────┼──────────┼ Referencia a banks_box             │
+│  💳 cardNumber                 │ String    │ Número de tarjeta (enmascarado)   │
+│  🏷️ cardType                  │ String    │ Tipo: credit/debit                │
+│  💰 creditLimit                │ double    │ Límite de crédito                 │
+│  💰 balance                    │ double    │ Balance actual                    │
+│  📅 expiryDate                 │ DateTime  │ Fecha de vencimiento              │
+│  📅 createdAt                  │ DateTime  │ Fecha de creación                 │
+│  📅 updatedAt                  │ DateTime  │ Fecha de actualización            │
+└─────────────────────────────────────────────────────────────────────────────────┘
+                                    │
+                                    │ bankId (FK)
+                                    ▼
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│                                🏦 BANKS_BOX                                    │
+│                              (TypeId: 4) - Bancos                              │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│  🔑 id (PK)                    │ String    │ Identificador único                │
+│  📝 name                       │ String    │ Nombre del banco                  │
+│  🖼️ logoUrl                    │ String?   │ URL del logo del banco            │
+│  🌈 color                      │ String?   │ Color del banco                   │
+│  📅 createdAt                  │ DateTime  │ Fecha de creación                 │
+│  📅 updatedAt                  │ DateTime  │ Fecha de actualización            │
+└─────────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│                                ⚙️ SETTINGS_BOX                                 │
+│                              (TypeId: 3) - Configuración                       │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│  🔑 id (PK)                    │ String    │ Siempre "settings"                │
+│  💰 currencySymbol             │ String    │ Símbolo de moneda (S/, $)        │
+│  🌍 currencyCode               │ String    │ Código de moneda (PEN, USD)       │
+│  💰 monthlyBudget              │ double    │ Presupuesto mensual               │
+│  📅 billingCycleDay            │ int       │ Día del ciclo de facturación      │
+│  🔔 notificationsEnabled       │ bool      │ Notificaciones habilitadas        │
+│  ⚠️ budgetAlertsEnabled        │ bool      │ Alertas de presupuesto            │
+│  📊 budgetAlertThreshold       │ double    │ Umbral de alerta (porcentaje)     │
+│  🌙 darkModeEnabled            │ bool      │ Modo oscuro                       │
+│  🌍 language                   │ String    │ Idioma de la app                  │
+│  📅 createdAt                  │ DateTime  │ Fecha de creación                 │
+│  📅 updatedAt                  │ DateTime  │ Fecha de actualización            │
+└─────────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│                              🔗 RELACIONES ENTRE TABLAS                        │
+└─────────────────────────────────────────────────────────────────────────────────┘
+
+transactions_box.categoryId ──────────────┐
+                                         │
+                                         ▼
+categories_box.id ◄──────────────────────┘
+
+cards_box.bankId ────────────────────────┐
+                                         │
+                                         ▼
+banks_box.id ◄──────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│                              📊 ESTADÍSTICAS DE USO                            │
+└─────────────────────────────────────────────────────────────────────────────────┘
+
+📊 TRANSACTIONS_BOX:
+   • Uso: Registro de ingresos y gastos
+   • Frecuencia: Alta (múltiples por día)
+   • Tamaño: ~200 bytes por transacción
+   • Índices: Por fecha, tipo, categoría
+
+🏷️ CATEGORIES_BOX:
+   • Uso: Clasificación de transacciones
+   • Frecuencia: Baja (creación/edición ocasional)
+   • Tamaño: ~100 bytes por categoría
+   • Índices: Por tipo de transacción
+
+💳 CARDS_BOX:
+   • Uso: Gestión de tarjetas de crédito/débito
+   • Frecuencia: Baja (creación/edición ocasional)
+   • Tamaño: ~120 bytes por tarjeta
+   • Índices: Por banco, tipo
+
+🏦 BANKS_BOX:
+   • Uso: Referencia para tarjetas
+   • Frecuencia: Muy baja (datos estáticos)
+   • Tamaño: ~80 bytes por banco
+   • Índices: Por nombre
+
+⚙️ SETTINGS_BOX:
+   • Uso: Configuración global de la app
+   • Frecuencia: Muy baja (solo al cambiar config)
+   • Tamaño: ~150 bytes
+   • Índices: Clave única "settings"
+
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│                              🚀 OPTIMIZACIONES IMPLEMENTADAS                   │
+└─────────────────────────────────────────────────────────────────────────────────┘
+
+✅ Manejo Seguro de Tipos:
+   • Conversión segura de tipos en todos los adaptadores
+   • Valores por defecto para campos faltantes
+   • Compatibilidad con versiones anteriores
+
+✅ Índices y Búsquedas:
+   • Búsquedas optimizadas por fecha
+   • Filtros por tipo de transacción
+   • Agrupación por categorías
+
+✅ Integridad de Datos:
+   • Validación de relaciones FK
+   • Manejo de transacciones recurrentes
+   • Sincronización de timestamps
+
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│                              📱 CASOS DE USO PRINCIPALES                       │
+└─────────────────────────────────────────────────────────────────────────────────┘
+
+🏠 Dashboard Principal:
+   • Consulta transactions_box para calcular balances
+   • Consulta settings_box para configuración de moneda
+   • Consulta cards_box para resumen de tarjetas
+
+📊 Reportes:
+   • Agrupación de transacciones por período
+   • Análisis por categorías
+   • Tendencias temporales
+
+🏷️ Gestión de Categorías:
+   • CRUD completo en categories_box
+   • Validación de uso en transacciones
+   • Colores e iconos personalizados
+
+⚙️ Configuración:
+   • Actualización de settings_box
+   • Aplicación de cambios globales
+   • Persistencia de preferencias
+
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│                              🔧 CONFIGURACIÓN DE HIVE                          │
+└─────────────────────────────────────────────────────────────────────────────────┘
+
+TypeIds Asignados:
+   • 0 - TransactionModel
+   • 1 - CategoryModel
+   • 3 - FinancialSettingsModel
+   • 4 - BankModel
+   • 5 - CardModel
+
+Inicialización en main.dart:
+   • Hive.registerAdapter(TransactionTypeAdapter())
+   • Hive.registerAdapter(TransactionModelAdapter())
+   • Hive.registerAdapter(CategoryModelAdapter())
+   • Hive.registerAdapter(FinancialSettingsModelAdapter())
+   • Hive.registerAdapter(BankModelAdapter())
+   • Hive.registerAdapter(CardModelAdapter())
